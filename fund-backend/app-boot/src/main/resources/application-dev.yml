@@ -1,0 +1,29 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:funddb;DB_CLOSE_DELAY=-1;MODE=MYSQL;DATABASE_TO_UPPER=false
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  jpa:
+    database-platform: org.hibernate.dialect.H2Dialect
+
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+
+  cache:
+    type: simple  # 开发环境使用内存缓存，避免依赖 Redis
+
+# 开发环境默认关闭安全严格校验，仍然走 JWT 过滤链，但可使用固定账号
+fund:
+  security:
+    jwt:
+      secret: ${FUND_JWT_SECRET:dev-secret-dev-secret-123456}
+      expiration-hours: 24
+  datasource:
+    # 开发环境默认使用 mock 数据源实现，不访问外网
+    provider: mock
+    tt:
+      # 如需在本地联调 TiantianFundApi，可将 provider 改为 tiantian，并配置为本地或测试环境地址
+      base-url: ${FUND_DATASOURCE_TT_BASE_URL:http://localhost:3000}
